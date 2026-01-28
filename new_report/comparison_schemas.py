@@ -340,7 +340,7 @@ class SimpleDBSchemaComparator:
                         print(f"    • {check}")
 
     @staticmethod
-    def generate_report(result: Dict) -> str:
+    def generate_report(result: Dict, filename: str) -> str:
         """Генерирует текстовый отчет"""
         lines = []
         lines.append("=" * 80)
@@ -405,7 +405,7 @@ class SimpleDBSchemaComparator:
                         lines.append(f"    • {check}")
 
         lines.append("\n" + "=" * 80)
-        lines.append("Файл миграции сгенерирован: migration.sql")
+        lines.append(f"Файл миграции сгенерирован: {filename}")
         lines.append("Перед выполнением создайте резервную копию БД!")
         lines.append("=" * 80)
 
@@ -561,7 +561,7 @@ class SimpleDBSchemaComparator:
 
     def save_report_to_file(self, result: Dict, report_filename: str = "schema_comparison_report.txt"):
         """Сохраняет отчет в файл"""
-        report_text = self.generate_report(result)
+        report_text = self.generate_report(result, filename="init_sql/before_migration.txt")
 
         with open(report_filename, 'w', encoding='utf-8') as f:
             f.write(report_text)
@@ -584,7 +584,7 @@ def quick_compare_schemas(source_config: Dict, target_config: Dict):
     result = comparator.compare_schemas_simple()
     comparator.save_report_to_file(result, report_filename="report_before_migration.txt")
     comparator.save_migration_to_file(result, sql_filename="init_sql/before_migration.sql")
-    comparator.generate_report(result)
+    comparator.generate_report(result, filename="init_sql/before_migration.txt")
 
 
 def quick_after_migrations_compare_schemas(source_config: Dict, target_config: Dict):
