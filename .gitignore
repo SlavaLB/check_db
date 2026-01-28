@@ -1,0 +1,23 @@
+# Кэш Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Виртуальное окружение
+venv/
+venv*/
+.env
+.venv/
+
+# Файлы
+report_after_migration.txt
+report_before_migration.txt
+
+init_sql/after_migration.sql
+init_sql/before_migration.sql
